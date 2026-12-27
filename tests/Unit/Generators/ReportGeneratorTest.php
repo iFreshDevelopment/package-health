@@ -9,8 +9,7 @@ use Tests\TestCase;
 
 class ReportGeneratorTest extends TestCase
 {
-    /** @test */
-    public function it_generates_a_report_test()
+    public function test_generates_a_report()
     {
         $this->mock(PackageRepository::class, function ($mock) {
             $mock->shouldReceive('majorUpdates')->once()->andReturn(collect());

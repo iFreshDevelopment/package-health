@@ -4,27 +4,27 @@ A small Laravel package that periodically generates a health/status report for y
 
 The package exposes an Artisan command that:
 
-* Decides **whether** a report should be sent (via a configurable decider class)
-* Generates a report payload
-* Sends the payload to a configured API endpoint
-* Fails gracefully when the endpoint is unreachable
+- Decides **whether** a report should be sent (via a configurable decider class)
+- Generates a report payload
+- Sends the payload to a configured API endpoint
+- Fails gracefully when the endpoint is unreachable
 
 ---
 
 ## Features
 
-* 🩺 Centralized health/status reporting
-* 🔌 Pluggable decision logic to control when data is sent
-* 📦 Customizable report generation
-* 🔐 Token-based authentication
-* 🧯 Graceful handling of connection failures
+- 🩺 Centralized health/status reporting
+- 🔌 Pluggable decision logic to control when data is sent
+- 📦 Customizable report generation
+- 🔐 Token-based authentication
+- 🧯 Graceful handling of connection failures
 
 ---
 
 ## Requirements
 
-* PHP 8.0+
-* Laravel 9.x or higher
+- PHP 8.0+
+- Laravel 9.x or higher
 
 ---
 
@@ -110,9 +110,9 @@ class DefaultDecider
 
 This allows you to:
 
-* Limit reports to production
-* Send reports on a schedule
-* Implement rate limiting or time-based logic
+- Limit reports to production
+- Send reports on a schedule
+- Implement rate limiting or time-based logic
 
 ---
 
@@ -132,9 +132,9 @@ You can extend or replace this class to customize the payload structure or conte
 
 If the endpoint cannot be reached, the package:
 
-* Catches `Illuminate\Http\Client\ConnectionException`
-* Logs a warning with the request URL and error message
-* Does **not** throw or fail the command
+- Catches `Illuminate\Http\Client\ConnectionException`
+- Logs a warning with the request URL and error message
+- Does **not** throw or fail the command
 
 This ensures your scheduled jobs remain stable.
 
@@ -152,9 +152,9 @@ $schedule->command('health:send-package-status')->hourly();
 
 ## Security
 
-* Requests are authenticated using a Bearer token
-* Payloads are sent as JSON
-* Ensure the endpoint is served over HTTPS
+- Requests are authenticated using a Bearer token
+- Payloads are sent as JSON
+- Ensure the endpoint is served over HTTPS
 
 ---
 
@@ -168,5 +168,5 @@ This package is proprietary and maintained by **iFresh Workspace**.
 
 For questions or issues, contact:
 
-* **Email:** [info@ifresh.nl](mailto:info@ifresh.nl)
-* **Organization:** iFresh Workspace
+- **Email:** [info@ifresh.nl](mailto:info@ifresh.nl)
+- **Organization:** iFresh Workspace

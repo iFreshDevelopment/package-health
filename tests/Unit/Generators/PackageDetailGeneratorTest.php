@@ -10,8 +10,7 @@ use function PHPUnit\Framework\assertSame;
 
 class PackageDetailGeneratorTest extends TestCase
 {
-    /** @test */
-    public function it_generates_a_dataobject_test()
+    public function test_generates_a_dataobject()
     {
         $sample = file_get_contents(__DIR__.'/../../Fixtures/sample.json');
 

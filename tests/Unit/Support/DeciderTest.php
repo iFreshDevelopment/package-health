@@ -10,8 +10,7 @@ use function PHPUnit\Framework\assertTrue;
 
 class DeciderTest extends TestCase
 {
-    /** @test */
-    public function it_returns_true_when_environment_is_set_to_production()
+    public function test_returns_true_when_environment_is_set_to_production()
     {
         $this->app['env'] = 'production';
 
@@ -20,8 +19,7 @@ class DeciderTest extends TestCase
         assertTrue($result);
     }
 
-    /** @test */
-    public function it_returns_false_when_environment_is_not_set_to_production()
+    public function test_returns_false_when_environment_is_not_set_to_production()
     {
         $this->app['env'] = 'foobar';
 

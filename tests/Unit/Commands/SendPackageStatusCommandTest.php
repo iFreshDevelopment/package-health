@@ -13,8 +13,7 @@ use Tests\TestCase;
 
 class SendPackageStatusCommandTest extends TestCase
 {
-    /** @test */
-    public function it_sends_the_package_status_request_test()
+    public function test_sends_the_package_status_request()
     {
         Http::fake();
 
@@ -39,8 +38,7 @@ class SendPackageStatusCommandTest extends TestCase
 
     }
 
-    /** @test */
-    public function it_sends_the_package_status_request_to_other_url_test()
+    public function test_sends_the_package_status_request_to_other_url()
     {
         Http::fake();
         Config::set('health.url', 'https://foo.ifresh.nl/foo');
@@ -66,8 +64,7 @@ class SendPackageStatusCommandTest extends TestCase
 
     }
 
-    /** @test */
-    public function it_does_not_send_when_decider_returns_false_test()
+    public function test_does_not_send_when_decider_returns_false()
     {
 
         $this->mock(Decider::class)
