@@ -13,10 +13,27 @@ use Tests\TestCase;
 
 class SendPackageStatusCommandTest extends TestCase
 {
+    protected function setUp(): void
+    {
+        parent::setUp();
+
+        Config::set('health.api_token', 'test-token');
+        Http::fake();
+    }
+
+    public function test_skips_the_decider_and_request_when_the_token_is_empty()
+    {
+        Config::set('health.api_token', '');
+        $this->mock(Decider::class)
+            ->shouldNotReceive('generate');
+
+        (new SendPackageStatusCommand)->handle();
+
+        Http::assertNothingSent();
+    }
+
     public function test_sends_the_package_status_request()
     {
-        Http::fake();
-
         $fakeReportData = new Report(collect(), collect(), collect(), false, '8.4', '12.13.1');
 
         $this->mock(ReportGenerator::class)
@@ -40,7 +57,6 @@ class SendPackageStatusCommandTest extends TestCase
 
     public function test_sends_the_package_status_request_to_other_url()
     {
-        Http::fake();
         Config::set('health.url', 'https://foo.ifresh.nl/foo');
 
         $fakeReportData = new Report(collect(), collect(), collect(), false, '8.4', '12.13.1');
@@ -69,9 +85,8 @@ class SendPackageStatusCommandTest extends TestCase
 
         $this->mock(Decider::class)
             ->shouldReceive('shouldPost')
+            ->once()
             ->andReturn(false);
-
-        Http::fake();
 
         $command = new SendPackageStatusCommand;
         $command->handle();

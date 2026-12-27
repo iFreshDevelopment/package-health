@@ -7,13 +7,17 @@ use Illuminate\Console\Command;
 use Illuminate\Http\Client\ConnectionException;
 use Illuminate\Support\Facades\Http;
 use Illuminate\Support\Facades\Log;
+use Illuminate\Support\Facades\Validator;
 
 class SendPackageStatusCommand extends Command
 {
     protected $signature = 'health:send-package-status';
 
-    public function handle()
+    public function handle(): void
     {
+        if ($this->configIsValid() === false) {
+            return;
+        }
 
         $shouldPost = app()
             ->make(config('health.decider'))
@@ -36,5 +40,14 @@ class SendPackageStatusCommand extends Command
                 'message' => $exception->getMessage(),
             ]);
         }
+    }
+
+    private function configIsValid(): bool
+    {
+        return Validator::make(config('health', []), [
+            'url' => 'required|url:http,https',
+            'api_token' => 'required|string',
+            'decider' => 'required|string',
+        ])->passes();
     }
 }
